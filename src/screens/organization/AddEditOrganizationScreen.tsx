@@ -194,12 +194,6 @@ const AddEditOrganizationScreen: React.FC<AddEditOrganizationScreenProps> = ({
               </TouchableOpacity>
             )}
           />
-          <PrimaryButton
-            title="Close"
-            onPress={() => setPicker(null)}
-            variant="secondary"
-            style={{marginTop: 12}}
-          />
         </View>
       </Modal>
     );
@@ -231,11 +225,6 @@ const AddEditOrganizationScreen: React.FC<AddEditOrganizationScreenProps> = ({
               />
             </View>
           )}
-        />
-        <PrimaryButton
-          title="Done"
-          onPress={() => setModulesModal(false)}
-          style={{marginTop: 12}}
         />
       </View>
     </Modal>
@@ -624,10 +613,8 @@ const styles = StyleSheet.create({
   },
   modalBody: {
     padding: 16,
-    borderRadius: 12,
   },
   modalList: {
-    borderRadius: 8,
   },
   modalListContent: {
     paddingBottom: 8,

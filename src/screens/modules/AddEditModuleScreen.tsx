@@ -159,13 +159,6 @@ export const AddEditModuleScreen: React.FC<AddEditModuleScreenProps> = ({
               </TouchableOpacity>
             )}
           />
-          <Button
-            gradient={gradients.secondary}
-            onPress={() => setShowParentPicker(false)}>
-            <Text white bold>
-              Cancel
-            </Text>
-          </Button>
         </View>
     </Modal>
   );
@@ -215,11 +208,6 @@ export const AddEditModuleScreen: React.FC<AddEditModuleScreenProps> = ({
               </TouchableOpacity>
             ))}
           </ScrollView>
-          <Button gradient={gradients.secondary} onPress={() => setShowTypePicker(false)}>
-            <Text white bold>
-              Cancel
-            </Text>
-          </Button>
         </View>
     </Modal>
   );
@@ -270,13 +258,6 @@ export const AddEditModuleScreen: React.FC<AddEditModuleScreenProps> = ({
               </TouchableOpacity>
             ))}
           </ScrollView>
-          <Button
-            gradient={gradients.secondary}
-            onPress={() => setShowAccessPicker(false)}>
-            <Text white bold>
-              Cancel
-            </Text>
-          </Button>
         </View>
     </Modal>
   );
@@ -451,10 +432,8 @@ const styles = StyleSheet.create({
   },
   modalBody: {
     padding: 16,
-    borderRadius: 12,
   },
   modalList: {
-    borderRadius: 8,
   },
   modalListContent: {
     paddingBottom: 8,

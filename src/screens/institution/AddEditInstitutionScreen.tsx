@@ -224,12 +224,6 @@ const AddEditInstitutionScreen: React.FC<AddEditInstitutionScreenProps> = ({
             )}
             keyExtractor={(item, index) => index.toString()}
           />
-          <PrimaryButton
-            title="Close"
-            onPress={() => setPickerModal(null)}
-            variant="secondary"
-            style={{marginTop: 12}}
-          />
         </View>
       </Modal>
     );
@@ -262,11 +256,6 @@ const AddEditInstitutionScreen: React.FC<AddEditInstitutionScreenProps> = ({
               </View>
             )}
             keyExtractor={(item, index) => index.toString()}
-          />
-          <PrimaryButton
-            title="Done"
-            onPress={() => setModulesModal(false)}
-            style={{marginTop: 12}}
           />
         </View>
       </Modal>
@@ -642,10 +631,8 @@ const styles = StyleSheet.create({
   },
   modalBody: {
     padding: 16,
-    borderRadius: 12,
   },
   modalList: {
-    borderRadius: 8,
   },
   modalListContent: {
     paddingBottom: 8,

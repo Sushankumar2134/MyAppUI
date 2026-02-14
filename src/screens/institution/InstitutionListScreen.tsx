@@ -34,6 +34,10 @@ const InstitutionListScreen: React.FC<InstitutionListScreenProps> = ({
     navigation.navigate('AddEditInstitution', {institution: null});
   };
 
+  const handleDeletedInstitutions = () => {
+    navigation.navigate('DeletedInstitution');
+  };
+
   const handleViewInstitution = (institution: Institution) => {
     navigation.navigate('AddEditInstitution', {institution});
   };
@@ -154,26 +158,38 @@ const InstitutionListScreen: React.FC<InstitutionListScreenProps> = ({
         </Text>
       </View>
 
-      <View style={styles.topButtons}>
-        <Button gradient={gradients.primary} onPress={handleAddInstitution}>
-          <Text white bold>
-            + Add Institution
-          </Text>
-        </Button>
-        <Button gradient={gradients.primary} onPress={() => navigation.navigate('DeletedInstitution')}>
-          <Text white bold>
-            Deleted Institutions
-          </Text>
-        </Button>
-      </View>
-
-      <View style={[styles.searchContainer, {backgroundColor: colors.card}]}> 
+      <View style={[styles.searchContainer, {backgroundColor: colors.card}]}>
         <Input
           placeholder="Search by Institution Name..."
           value={searchText}
           onChangeText={setSearchText}
           marginBottom={sizes.s}
         />
+      </View>
+
+      <View
+        style={[
+          styles.addButtonContainer,
+          {backgroundColor: colors.card, borderBottomColor: colors.light},
+        ]}>
+        <View style={styles.buttonRow}>
+          <Button
+            gradient={gradients.primary}
+            onPress={handleDeletedInstitutions}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              Deleted Institutions
+            </Text>
+          </Button>
+          <Button
+            gradient={gradients.primary}
+            onPress={handleAddInstitution}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              + Add Institution
+            </Text>
+          </Button>
+        </View>
       </View>
 
       <View
@@ -244,8 +260,21 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   searchContainer: {
-    paddingHorizontal: 12,
-    marginBottom: 12,
+    padding: 16,
+    backgroundColor: '#fff',
+  },
+  addButtonContainer: {
+    padding: 16,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  buttonHalf: {
+    flex: 1,
   },
   searchInput: {
     borderWidth: 1,

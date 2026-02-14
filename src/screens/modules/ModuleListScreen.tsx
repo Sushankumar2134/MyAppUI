@@ -39,6 +39,11 @@ export const ModuleListScreen: React.FC<ModuleListScreenProps> = ({
     navigation.navigate('AddEditModule', {mode: 'add', roleFilter});
   };
 
+  const handleDeletedModules = () => {
+    // Navigate to deleted modules screen
+    // navigation.navigate('DeletedModules');
+    console.log('Navigate to Deleted Modules');
+  };
 
   const handleEdit = (module: SystemModule) => {
     navigation.navigate('AddEditModule', {
@@ -156,11 +161,24 @@ export const ModuleListScreen: React.FC<ModuleListScreenProps> = ({
           styles.addButtonContainer,
           {backgroundColor: colors.card, borderBottomColor: colors.light},
         ]}>
-        <Button gradient={gradients.primary} onPress={handleAdd}>
-          <Text white bold>
-            Add New Module
-          </Text>
-        </Button>
+        <View style={styles.buttonRow}>
+          <Button 
+            gradient={gradients.primary} 
+            onPress={handleDeletedModules}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              Deleted Modules
+            </Text>
+          </Button>
+          <Button 
+            gradient={gradients.primary} 
+            onPress={handleAdd}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              Add New Module
+            </Text>
+          </Button>
+        </View>
       </View>
     </Block>
   );
@@ -230,6 +248,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  buttonHalf: {
+    flex: 1,
   },
   tableContainer: {
     flex: 1,

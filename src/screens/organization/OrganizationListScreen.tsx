@@ -2,8 +2,7 @@ import React, {useMemo, useState} from 'react';
 import {Alert, FlatList, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {Organization} from '../../types/organization';
 import {organizationMockData} from '../../data/organizationMockData';
-import {Block, Input, Text} from '../../components';
-import PrimaryButton from '../../components/PrimaryButton';
+import {Block, Button, Input, Text} from '../../components';
 import {useTheme} from '../../hooks';
 
 interface OrganizationListScreenProps {
@@ -13,7 +12,7 @@ interface OrganizationListScreenProps {
 const OrganizationListScreen: React.FC<OrganizationListScreenProps> = ({
   navigation,
 }) => {
-  const {colors} = useTheme();
+  const {colors, gradients, sizes} = useTheme();
   const [organizations, setOrganizations] = useState<Organization[]>(
     organizationMockData,
   );
@@ -35,6 +34,12 @@ const OrganizationListScreen: React.FC<OrganizationListScreenProps> = ({
         setOrganizations(prev => [org, ...prev]);
       },
     });
+  };
+
+  const handleDeletedOrganizations = () => {
+    // Navigate to deleted organizations screen
+    // navigation.navigate('DeletedOrganizations');
+    console.log('Navigate to Deleted Organizations');
   };
 
   const handleView = (organization: Organization) => {
@@ -121,13 +126,38 @@ const OrganizationListScreen: React.FC<OrganizationListScreenProps> = ({
         </Text>
       </View>
 
-      <View style={styles.topActions}>
+      <View style={[styles.searchContainer, {backgroundColor: colors.card}]}>
         <Input
           placeholder="Search by organization name"
           value={searchText}
           onChangeText={setSearchText}
+          marginBottom={sizes.s}
         />
-        <PrimaryButton title="+ Add Organization" onPress={handleAdd} />
+      </View>
+
+      <View
+        style={[
+          styles.addButtonContainer,
+          {backgroundColor: colors.card, borderBottomColor: colors.light},
+        ]}>
+        <View style={styles.buttonRow}>
+          <Button
+            gradient={gradients.primary}
+            onPress={handleDeletedOrganizations}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              Deleted Organizations
+            </Text>
+          </Button>
+          <Button
+            gradient={gradients.primary}
+            onPress={handleAdd}
+            style={styles.buttonHalf}>
+            <Text white bold>
+              + Add Organization
+            </Text>
+          </Button>
+        </View>
       </View>
 
       {filteredOrganizations.length > 0 ? (
@@ -163,9 +193,22 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#333',
   },
-  topActions: {
-    padding: 12,
-    gap: 10,
+  searchContainer: {
+    padding: 16,
+    backgroundColor: '#fff',
+  },
+  addButtonContainer: {
+    padding: 16,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  buttonHalf: {
+    flex: 1,
   },
   searchInput: {
     borderWidth: 1,
