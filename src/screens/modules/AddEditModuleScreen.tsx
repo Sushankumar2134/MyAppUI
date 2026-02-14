@@ -381,7 +381,7 @@ export const AddEditModuleScreen: React.FC<AddEditModuleScreenProps> = ({
               {isEditMode ? 'Update Module' : 'Create Module'}
             </Text>
           </Button>
-          <Button gradient={gradients.secondary} onPress={() => navigation.goBack()}>
+          <Button gradient={gradients.primary} onPress={() => navigation.goBack()}>
             <Text white bold>
               Cancel
             </Text>

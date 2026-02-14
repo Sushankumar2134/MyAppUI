@@ -188,7 +188,7 @@ export const ViewModuleScreen: React.FC<ViewModuleScreenProps> = ({
               Edit Module
             </Text>
           </Button>
-          <Button gradient={gradients.secondary} onPress={() => navigation.goBack()}>
+          <Button gradient={gradients.primary} onPress={() => navigation.goBack()}>
             <Text white bold>
               Back
             </Text>

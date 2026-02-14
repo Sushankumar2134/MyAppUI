@@ -167,9 +167,9 @@ const AddEditInstitutionScreen: React.FC<AddEditInstitutionScreenProps> = ({
     <View
       style={[
         styles.sectionHeader,
-        {borderBottomColor: colors.primary},
+        {borderBottomColor: '#000'},
       ]}>
-      <Text style={StyleSheet.flatten([styles.sectionTitle, {color: colors.primary}])}>
+      <Text style={StyleSheet.flatten([styles.sectionTitle, {color: '#000'}])}>
         {title}
       </Text>
     </View>
@@ -603,12 +603,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingBottom: 8,
     borderBottomWidth: 2,
-    borderBottomColor: '#007AFF',
+    borderBottomColor: '#000',
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#007AFF',
+    color: '#000',
   },
   modulesButton: {
     borderWidth: 1,

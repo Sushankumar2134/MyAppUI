@@ -84,12 +84,10 @@ const DrawerContent = (
 
   // screen list for Drawer menu
   const screens = [
+    {name: 'Master Data', to: 'Dashboard', icon: assets.home},
     {name: t('screens.home'), to: 'Home', icon: assets.home},
     {name: t('screens.components'), to: 'Components', icon: assets.components},
     {name: t('screens.articles'), to: 'Articles', icon: assets.document},
-    {name: 'Institutions', to: 'Institution', icon: assets.document},
-    {name: 'Organizations', to: 'Organization', icon: assets.document},
-    {name: 'Modules', to: 'Modules', icon: assets.components},
     {name: t('screens.rental'), to: 'Pro', icon: assets.rental},
     {name: t('screens.profile'), to: 'Profile', icon: assets.profile},
     {name: t('screens.settings'), to: 'Pro', icon: assets.settings},

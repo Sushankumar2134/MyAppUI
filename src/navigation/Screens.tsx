@@ -1,7 +1,7 @@
 import React from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 
-import {Articles, Components, Home, Profile, Register, Pro} from '../screens';
+import {Articles, Components, Dashboard, Home, Profile, Register, Pro} from '../screens';
 import {useScreenOptions, useTranslation} from '../hooks';
 import InstitutionStack from './stacks/InstitutionStack';
 import OrganizationStack from './stacks/OrganizationStack';
@@ -15,6 +15,12 @@ export default () => {
 
   return (
     <Stack.Navigator screenOptions={screenOptions.stack}>
+      <Stack.Screen
+        name="Dashboard"
+        component={Dashboard}
+        options={{title: 'Master Data'}}
+      />
+
       <Stack.Screen
         name="Home"
         component={Home}
